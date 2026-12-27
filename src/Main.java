@@ -137,5 +137,9 @@ public class Main {
         //Yolcuları bilet sınıfına göre sıralayıp yazdır
         airport.sortPassengersByTicketClass();
 
+        System.out.println("\n--- Extra Features ---");
+        airport.filterByFlight("VF6371");
+        airport.undoLastBoarding();
+
     }
 }
