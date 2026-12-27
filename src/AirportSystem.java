@@ -44,7 +44,7 @@ public class AirportSystem {
             }
         }
 
-        //Bilet sınıfına göre öncelik puanı döndürür (First en öncelikli, sonra Business, sonra Economy)
+        //Bilet sınıfına göre öncelik puanı döndürür
         private int getClassPriority(String ticketClass) {
             if (ticketClass.equalsIgnoreCase("First")) {
                 return 1;
@@ -56,16 +56,16 @@ public class AirportSystem {
             return 4;
         }
 
-        //Yolcuları bilet sınıfı önceliğine göre Insertion Sort ile sıralayıp ekrana yazdırır
+        //Yolcuları bilet sınıfı önceliğine göre insertion sort ile sıralayıp ekrana yazdırır
         public void sortPassengersByTicketClass() {
             Passenger[] arr = passengerList.toArray();
 
-            //Insertion Sort: her yolcuyu soldaki sıralı kısımda doğru yerine yerleştirir
+            //Insertion Sort her yolcuyu soldaki sıralı kısımda doğru yerine yerleştirir
             for (int i = 1; i < arr.length; i++) {
                 Passenger key = arr[i];
                 int j = i - 1;
 
-                //Soldaki yolcunun öncelik sayısı daha büyükse (daha düşük öncelikliyse) bir sağa kaydır
+                //Soldaki yolcunun öncelik sayısı daha büyükse bir sağa kaydır
                 while (j >= 0 && getClassPriority(arr[j].getTicketClass()) > getClassPriority(key.getTicketClass())) {
                     arr[j + 1] = arr[j];
                     j--;
@@ -103,7 +103,7 @@ public class AirportSystem {
             printBoardingStack();
             System.out.println("------------------------------------------------\n");
     }
-    //En son tamamlanan biniş kaydını yığından çıkararak geri alır (Undo - LIFO)
+    //En son tamamlanan biniş kaydını yığından çıkararak geri alır
     public void undoLastBoarding() {
         if (boardingStack.isEmpty()) {
             System.out.println("No boarding record to undo.");
