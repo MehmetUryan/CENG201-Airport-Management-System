@@ -34,5 +34,25 @@ public class Main {
         //Son listeyi ekrana yazdır
         System.out.println("Final list (" + list.getSize() + " passengers)");
         list.printList();
+
+        System.out.println("--------------------------------------------------------------------------------------------");
+
+        System.out.println("Task 2");
+        BoardingQueue queue = new BoardingQueue();
+        queue.enqueue(new BoardingRequest(124, "VF6371",System.currentTimeMillis()));
+        queue.enqueue(new BoardingRequest(125, "VF6371",System.currentTimeMillis()));
+        queue.enqueue(new BoardingRequest(343, "VF4468",System.currentTimeMillis()));
+        
+        queue.printQueue();
+
+        System.out.println("Processing 3 requests");
+        for (int i = 0; i < 3; i++){
+            BoardingRequest processed = queue.dequeue();
+            if (processed != null){
+                System.out.println("Procesed:" + processed);
+            }
+        }
+        System.out.println("Remaining queue: (" + queue.size() + "requests");
+        queue.printQueue();
     }
 }
