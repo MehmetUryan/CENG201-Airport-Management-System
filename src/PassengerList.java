@@ -77,12 +77,24 @@ public class PassengerList {
     public int getSize() {
         return size;
     }
-
     public void printList() {
         Node current = head;
         while (current != null) {
             System.out.println(current.data);
             current = current.next;
         }
+    }
+
+    //Bağlı listedeki yolcuları sıralama yapabilmek için diziye aktarır
+    public Passenger[] toArray(){
+        Passenger[] arr = new Passenger[size];
+        Node current = head;
+        int i = 0;
+        while (current != null) {
+            arr[i] = current.data;
+            current = current.next;
+            i++;
+        }
+        return arr;
     }
 }

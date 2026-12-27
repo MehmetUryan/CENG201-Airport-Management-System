@@ -1,6 +1,6 @@
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Task 1");
+        System.out.println("Task 1: Passenger List");
         //Yolcular için boş bir liste oluştur
         PassengerList list = new PassengerList();
 
@@ -38,7 +38,7 @@ public class Main {
 
         System.out.println("--------------------------------------------------------------------------------------------");
 
-        System.out.println("Task 2");
+        System.out.println("Task 2: Boarding Queue");
         BoardingQueue queue = new BoardingQueue();
         long t = System.currentTimeMillis();
         queue.enqueue(new BoardingRequest(124, "VF6371",t));
@@ -64,7 +64,7 @@ public class Main {
         System.out.println("--------------------------------------------------------------------------------------------");
 
 
-        System.out.println("Task 3");
+        System.out.println("Task 3: Boarding Record Stack");
         BoardingStack stack = new BoardingStack();
         long t3 = System.currentTimeMillis();
 
@@ -92,5 +92,50 @@ public class Main {
         //Yığında kalan kayıtları yazdır
         System.out.println("Remaining stack (" + stack.size() + " records)");
         stack.printStack();
+
+        System.out.println("--------------------------------------------------------------------------------------------");
+
+        System.out.println("Task 4: Integrated Airport Management System");
+        AirportSystem airport = new AirportSystem();
+        long t4 = System.currentTimeMillis();
+
+        //Sisteme karışık bilet sınıflarında 10 yolcu ekle
+        System.out.println("Adding 10 passengers");
+        airport.addPassenger(new Passenger(124, "VF6371", "Mehmet Kaya", "Business", 4101));
+        airport.addPassenger(new Passenger(343, "VF4468", "Azra Deniz", "Economy", 7654));
+        airport.addPassenger(new Passenger(546, "VF4181", "Esin Cam", "First", 6395));
+        airport.addPassenger(new Passenger(125, "VF6371", "Zuhal Yıldız", "Business", 4101));
+        airport.addPassenger(new Passenger(612, "VF7561", "Ali Demir", "Economy", 7654));
+        airport.addPassenger(new Passenger(423, "VF4181", "Ercan Cam", "First", 6395));
+        airport.addPassenger(new Passenger(708, "VF1464", "Ayşe Çelik", "Economy", 7654));
+        airport.addPassenger(new Passenger(819, "VF4358", "Can Arslan", "First", 6395));
+        airport.addPassenger(new Passenger(904, "VF6371", "Zeynep Koç", "Business", 4101));
+        airport.addPassenger(new Passenger(955, "VF4468", "Emre Şahin", "Economy", 7654));
+
+        //Kuyruğa 5 biniş talebi ekle
+        System.out.println("Adding 5 boarding requests");
+        airport.addBoardingRequest(new BoardingRequest(124, "VF6371", t4));
+        airport.addBoardingRequest(new BoardingRequest(125, "VF6371", t4 + 1000));
+        airport.addBoardingRequest(new BoardingRequest(343, "VF4468", t4 + 2000));
+        airport.addBoardingRequest(new BoardingRequest(546, "VF4181", t4 + 3000));
+        airport.addBoardingRequest(new BoardingRequest(423, "VF4181", t4 + 4000));
+
+        //Yığına 2 biniş kaydı ekle
+        System.out.println("Adding 2 boarding records");
+        airport.addBoardingRecord(new BoardingRecord(819, "VF4358", t4 - 2000));
+        airport.addBoardingRecord(new BoardingRecord(904, "VF6371", t4 - 1000));
+
+        //4 biniş talebini sırayla işle
+        System.out.println("Processing 4 boarding requests");
+        for (int i = 0; i < 4; i++) {
+            airport.processBoardingRequest();
+        }
+
+        //Son sistem durumunu yazdır
+        airport.printSystemState();
+
+        //Yolcuları bilet sınıfına göre sıralayıp yazdır
+        airport.sortPassengersByTicketClass();
+
     }
 }
