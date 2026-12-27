@@ -1,5 +1,6 @@
 public class Main {
     public static void main(String[] args) {
+        System.out.println("Task 1");
         //Yolcular için boş bir liste oluştur
         PassengerList list = new PassengerList();
 
@@ -59,5 +60,37 @@ public class Main {
         }
         System.out.println("Remaining queue: (" + queue.size() + "requests): ");
         queue.printQueue();
+
+        System.out.println("--------------------------------------------------------------------------------------------");
+
+
+        System.out.println("Task 3");
+        BoardingStack stack = new BoardingStack();
+        long t3 = System.currentTimeMillis();
+
+        //Yığına 5 biniş kaydı ekle
+        System.out.println("Adding 5 boarding records");
+        stack.push(new BoardingRecord(124, "VF6371", t3));
+        stack.push(new BoardingRecord(125, "VF6371", t3 + 1000));
+        stack.push(new BoardingRecord(343, "VF4468", t3 + 2000));
+        stack.push(new BoardingRecord(546, "VF6461", t3 + 3000));
+        stack.push(new BoardingRecord(423, "VF8344", t3 + 4000));
+        stack.printStack();
+
+        //En üstteki kaydı silmedn kontrol et
+        System.out.println("Most recent record (peek): " + stack.peek());
+
+        //En üstten 2 kaydı çıkar
+        System.out.println("Popping 2 records");
+        for (int i = 0; i < 2; i++){
+            BoardingRecord popped = stack.pop();
+            if (popped != null){
+                System.out.println("Popped: " + popped);
+            }
+        }
+
+        //Yığında kalan kayıtları yazdır
+        System.out.println("Remaining stack (" + stack.size() + " records)");
+        stack.printStack();
     }
 }
