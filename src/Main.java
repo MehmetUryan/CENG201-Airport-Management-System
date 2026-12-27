@@ -39,10 +39,15 @@ public class Main {
 
         System.out.println("Task 2");
         BoardingQueue queue = new BoardingQueue();
-        queue.enqueue(new BoardingRequest(124, "VF6371",System.currentTimeMillis()));
-        queue.enqueue(new BoardingRequest(125, "VF6371",System.currentTimeMillis()));
-        queue.enqueue(new BoardingRequest(343, "VF4468",System.currentTimeMillis()));
-        
+        long t = System.currentTimeMillis();
+        queue.enqueue(new BoardingRequest(124, "VF6371",t));
+        queue.enqueue(new BoardingRequest(125, "VF6371",t + 1000));
+        queue.enqueue(new BoardingRequest(343, "VF4468",t + 2000));
+        queue.enqueue(new BoardingRequest(546, "VF6461",t + 3000));
+        queue.enqueue(new BoardingRequest(423, "VF8344",t + 4000));
+        queue.enqueue(new BoardingRequest(612, "VF7561",t + 5000));
+        queue.enqueue(new BoardingRequest(708, "VF1464",t + 6000));
+        queue.enqueue(new BoardingRequest(819, "VF4358",t + 7000));
         queue.printQueue();
 
         System.out.println("Processing 3 requests");
@@ -52,7 +57,7 @@ public class Main {
                 System.out.println("Procesed:" + processed);
             }
         }
-        System.out.println("Remaining queue: (" + queue.size() + "requests");
+        System.out.println("Remaining queue: (" + queue.size() + "requests): ");
         queue.printQueue();
     }
 }
